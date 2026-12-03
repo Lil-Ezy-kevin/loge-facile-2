@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Loge Facile Niger &mdash; Terrains, maisons &amp; logements au Niger</title>
+<meta name="description" content="Achetez, vendez ou louez terrains, maisons, villas et appartements verifies a Agadez et partout au Niger."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#1B3F7A;--blue-dk:#0D1F3C;--blue-md:#2A5298;--blue-lt:#EEF4FF;--orange:#F47C20;--orange-lt:#FFA04D;--orange-dk:#C85E0A;--white:#fff;--gray:#F7F9FC;--border:rgba(0,0,0,0.09);--text:#1A1A2E;--text-mid:#4A5568;--text-lt:#8A9AB0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+#loader{position:fixed;inset:0;z-index:9999;background:var(--blue-dk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .5s,visibility .5s}
+#loader.hide{opacity:0;visibility:hidden}
+.ld-logo{width:90px;height:90px;background:rgba(255,255,255,.07);border-radius:22px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;animation:ldPulse 1.8s ease-in-out infinite}
+.ld-logo img{width:68px;height:68px;object-fit:contain}
+.ld-name{font-size:1.6rem;font-weight:800;color:#fff}.ld-name span{color:var(--orange-lt)}
+.ld-bar{width:180px;height:3px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-lt));animation:ldBar 1.8s ease forwards}
+.ld-dots{display:flex;gap:6px}
+.ld-dots i{width:7px;height:7px;border-radius:50%;background:var(--orange-lt);opacity:.3;animation:ldDot 1.2s ease-in-out infinite}
+.ld-dots i:nth-child(2){animation-delay:.2s}.ld-dots i:nth-child(3){animation-delay:.4s}
+@keyframes ldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ldBar{0%{width:0}100%{width:100%}}
+@keyframes ldDot{0%,80%,100%{opacity:.3;transform:scale(1)}40%{opacity:1;transform:scale(1.35)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--white);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo img{height:38px;object-fit:contain}
+.nav-logo-t{font-size:1.1rem;font-weight:800;color:var(--blue-dk)}.nav-logo-t span{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-mid);font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{background:var(--blue-lt);color:var(--blue)}
+.nav-links .nl-active{color:var(--blue);font-weight:700}
+.nav-cta{background:var(--blue-dk)!important;color:var(--white)!important;border-radius:100px!important;padding:7px 18px!important}
+.nav-cta:hover{background:var(--orange)!important}
+.nav-burger{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text)}
+
+.hero{min-height:100vh;background:linear-gradient(160deg,var(--blue-dk) 0%,var(--blue) 55%,var(--blue-md) 100%);display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;position:relative;overflow:hidden;text-align:center}
+.hero-glow{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(ellipse,rgba(244,124,32,.12),transparent 65%);border-radius:50%}
+.hero-glow2{position:absolute;bottom:-150px;left:-150px;width:500px;height:500px;background:radial-gradient(ellipse,rgba(42,82,152,.2),transparent 65%);border-radius:50%}
+.hero-content{position:relative;z-index:2;max-width:780px;width:100%}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(244,124,32,.15);border:1px solid rgba(244,124,32,.3);color:var(--orange-lt);font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .6s .2s both}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:1rem;animation:fadeUp .6s .35s both}
+.hero h1 em{color:var(--orange-lt);font-style:normal}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:2.5rem;font-weight:300;animation:fadeUp .6s .5s both}
+.search-box{background:var(--white);border-radius:18px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:0 20px 60px rgba(0,0,0,.25);max-width:760px;width:100%;margin:0 auto;animation:fadeUp .6s .65s both}
+.sb-field{flex:1;min-width:160px;position:relative}
+.sb-field select{width:100%;padding:12px 14px 12px 40px;border:1.5px solid var(--border);border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--text);background:var(--gray);outline:none;appearance:none}
+.sb-field select:focus{border-color:var(--blue);background:var(--white)}
+.sb-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.sb-btn{background:var(--orange);color:var(--white);border:none;border-radius:12px;padding:12px 24px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.sb-btn:hover{background:var(--orange-dk)}
+.hero-stats{display:flex;gap:2rem;justify-content:center;margin-top:2.5rem;animation:fadeUp .6s .8s both}
+.hs-n{font-size:1.8rem;font-weight:900;color:var(--orange-lt);display:block}
+.hs-l{font-size:.72rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em}
+
+.section{padding:5rem 5%}
+.section-in{max-width:1200px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.sec-lbl{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+.sec-h{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.2}
+.sec-sub{font-size:.95rem;color:var(--text-mid);margin-top:.5rem;font-weight:300}
+.see-all{text-decoration:none;color:var(--blue);font-size:.85rem;font-weight:600;border:1.5px solid var(--blue-lt);padding:8px 16px;border-radius:100px;transition:all .2s}
+.see-all:hover{background:var(--blue);color:var(--white)}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.3rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all .3s;text-decoration:none;color:var(--text);display:block}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 50px rgba(0,0,0,.1);border-color:rgba(244,124,32,.2)}
+.card-img{height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue-md),var(--blue-dk));display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:var(--white);font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:100px;text-transform:uppercase}
+.card-fav{position:absolute;top:10px;right:10px;width:34px;height:34px;background:rgba(255,255,255,.92);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:#aaa;transition:all .2s}
+.card-fav.on{background:#ff4757;color:var(--white)}
+.card-body{padding:1.1rem}
+.card-type{font-size:.68rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.card-title{font-size:.98rem;font-weight:700;margin-bottom:.3rem;line-height:1.3}
+.card-loc{font-size:.78rem;color:var(--text-lt);margin-bottom:.8rem}
+.card-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+.card-chip{background:var(--blue-lt);color:var(--blue-md);font-size:.68rem;font-weight:500;padding:.2rem .65rem;border-radius:100px}
+.card-foot{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-size:1.1rem;font-weight:800;color:var(--orange)}
+.card-price small{font-size:.66rem;color:var(--text-lt);font-weight:400}
+.card-more{font-size:.78rem;font-weight:600;color:var(--blue)}
+
+.how{background:var(--gray)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
+.step{text-align:center;padding:2rem 1.2rem;background:var(--white);border-radius:18px;border:1px solid var(--border);transition:all .3s}
+.step:hover{border-color:rgba(244,124,32,.2);box-shadow:0 8px 30px rgba(0,0,0,.07);transform:translateY(-3px)}
+.step-ico{font-size:2rem;margin-bottom:.8rem;display:block}
+.step h3{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.step p{font-size:.78rem;color:var(--text-lt);line-height:1.65}
+
+.temos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem}
+.temo{background:var(--white);border-radius:18px;padding:1.6rem;border:1px solid var(--border);transition:all .3s}
+.temo:hover{box-shadow:0 8px 30px rgba(0,0,0,.06);transform:translateY(-3px)}
+.temo-stars{color:var(--orange);letter-spacing:.1em;margin-bottom:.8rem}
+.temo-txt{font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.1rem;font-style:italic}
+.temo-auth{display:flex;align-items:center;gap:.7rem}
+.temo-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue-md),var(--blue));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700}
+.temo-name{font-weight:700;font-size:.85rem}.temo-role{font-size:.7rem;color:var(--text-lt)}
+
+.proprio{background:var(--blue-lt)}
+.proprio-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.pf{background:var(--white);border-radius:18px;padding:2rem;border:1px solid var(--border)}
+.pf h3{font-size:1.1rem;font-weight:700;margin-bottom:1.2rem}
+.pf label{font-size:.75rem;font-weight:600;color:var(--text-mid);display:block;margin-bottom:.3rem}
+.pf input,.pf textarea{width:100%;padding:.75rem;border:1.5px solid var(--border);border-radius:10px;font-size:.85rem;outline:none;font-family:'Inter',sans-serif;margin-bottom:.8rem}
+.pf input:focus,.pf textarea:focus{border-color:var(--orange)}
+.pf .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pf button{width:100%;padding:.9rem;background:var(--orange);color:var(--white);border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer}
+.pf button:hover{background:var(--orange-dk)}
+
+.cta-banner{background:linear-gradient(135deg,var(--blue-dk),var(--blue));padding:4rem 5%;text-align:center}
+.cta-banner h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:var(--white);margin-bottom:.8rem}
+.cta-banner p{color:rgba(255,255,255,.6);margin-bottom:2rem;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-wa{background:#25D366;color:var(--white);padding:12px 24px;border-radius:100px;text-decoration:none;font-weight:700;font-size:.88rem}
+.cta-wa:hover{background:#1fad55}
+.cta-mail{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:var(--white);padding:12px 24px;border-radius:100px;text-decoration:none;font-weight:600;font-size:.88rem}
+.cta-loc{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:var(--white);padding:12px 24px;border-radius:100px;text-decoration:none;font-weight:600;font-size:.88rem}
+
+footer{background:var(--blue-dk);padding:3.5rem 5% 1.5rem}
+.ft-in{max-width:1200px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2rem}
+.ft-logo{display:flex;align-items:center;gap:8px;margin-bottom:.8rem}
+.ft-logo img{height:36px;object-fit:contain}
+.ft-logo-t{font-size:1.1rem;font-weight:800;color:var(--white)}.ft-logo-t span{color:var(--orange-lt)}
+.ft-desc{font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.7;max-width:240px}
+.ft-col h4{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:.9rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.ft-col a{text-decoration:none;color:rgba(255,255,255,.5);font-size:.82rem}
+.ft-col a:hover{color:var(--orange-lt)}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.ft-copy,.ft-credit{font-size:.72rem;color:rgba(255,255,255,.25)}
+.ft-credit a{color:var(--orange-lt);text-decoration:none;font-weight:700}
+
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;padding:.9rem 1.4rem;border-radius:14px;font-size:.85rem;font-weight:600;color:var(--white);box-shadow:0 8px 30px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}.toast.ok{background:#1a7a44}.toast.info{background:var(--blue)}
+
+@media(max-width:960px){.nav-links{display:none}.nav-burger{display:block}.proprio-grid{grid-template-columns:1fr;gap:2rem}.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ft-grid{grid-template-columns:1fr}.ft-bottom{flex-direction:column;text-align:center}.search-box{flex-direction:column}.sb-btn{width:100%}.hero-stats{gap:1rem}.hs-n{font-size:1.4rem}.pf .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="ld-logo"><img src="/static/logo.png" alt="Logo" onerror="this.style.display='none'"/></div>
+  <div class="ld-name">Loge<span>Facile</span> Niger</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-dots"><i></i><i></i><i></i></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="/" class="nav-logo"><img src="/static/logo.png" alt="Loge Facile Niger" onerror="this.style.display='none'"/><span class="nav-logo-t">Loge<span>Facile</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nl-active">Accueil</a></li>
+      <li><a href="/annonces">Annonces</a></li>
+      <li><a href="/#services">Nos services</a></li>
+      <li><a href="/#proprio">Proposer un bien</a></li>
+      <li><a href="/#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-burger" onclick="toggleNav()">&#9776;</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-pill">&#127475;&#127466; Agadez &bull; Niger</div>
+    <h1>Achetez, vendez ou louez<br>votre <em>bien immobilier</em> au Niger</h1>
+    <p class="hero-sub">Terrains, maisons, villas, appartements &mdash; des biens v&eacute;rifi&eacute;s &agrave; vendre ou &agrave; louer.<br>Service rapide, s&eacute;curis&eacute; et 100% personnalis&eacute;.</p>
+    <div class="search-box">
+      <div class="sb-field"><span class="sb-ico">&#127991;</span>
+        <select id="sbTrans"><option value="">Vente ou location</option><option value="vente">&Agrave; vendre</option><option value="location">&Agrave; louer</option></select></div>
+      <div class="sb-field"><span class="sb-ico">&#128205;</span>
+        <select id="sbVille"><option value="">Toutes les villes</option><option>Agadez</option><option>Niamey</option><option>Maradi</option><option>Zinder</option><option>Tahoua</option><option>Dosso</option><option>Diffa</option><option>Tillaberi</option></select></div>
+      <div class="sb-field"><span class="sb-ico">&#127968;</span>
+        <select id="sbType"><option value="">Type de bien</option><option>Terrain</option><option>Maison</option><option>Villa</option><option>Appartement</option><option>Studio</option><option>Chambre</option><option>Boutique</option></select></div>
+      <button class="sb-btn" onclick="doSearch()">&#128269; Rechercher</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hs-n">200+</span><span class="hs-l">Biens</span></div>
+      <div><span class="hs-n">48h</span><span class="hs-l">R&eacute;ponse</span></div>
+      <div><span class="hs-n">98%</span><span class="hs-l">Satisfaits</span></div>
+      <div><span class="hs-n">100%</span><span class="hs-l">V&eacute;rifi&eacute;</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-in">
+    <div class="sec-head">
+      <div><div class="sec-lbl">Disponibles maintenant</div><h2 class="sec-h">Nos derniers biens</h2><p class="sec-sub">Terrains, maisons et locations v&eacute;rifi&eacute;s</p></div>
+      <a href="/annonces" class="see-all">Voir toutes les annonces &rarr;</a>
+    </div>
+    <div class="cards-grid" id="previewGrid"><div style="text-align:center;padding:3rem;color:var(--text-lt);grid-column:1/-1">Chargement...</div></div>
+  </div>
+</section>
+
+<section class="section how" id="services">
+  <div class="section-in">
+    <div class="sec-head"><div><div class="sec-lbl">Processus simple</div><h2 class="sec-h">Comment &ccedil;a marche ?</h2><p class="sec-sub">5 &eacute;tapes, on s'occupe de tout</p></div></div>
+    <div class="steps">
+      <div class="step"><span class="step-ico">&#128221;</span><h3>1. Formulaire</h3><p>D&eacute;crivez votre besoin : type, budget, quartier.</p></div>
+      <div class="step"><span class="step-ico">&#128269;</span><h3>2. Analyse</h3><p>Nous s&eacute;lectionnons des biens v&eacute;rifi&eacute;s.</p></div>
+      <div class="step"><span class="step-ico">&#127969;</span><h3>3. Visite</h3><p>Virtuelle ou sur place selon vos disponibilit&eacute;s.</p></div>
+      <div class="step"><span class="step-ico">&#129309;</span><h3>4. Mise en relation</h3><p>Contact direct avec le bailleur.</p></div>
+      <div class="step"><span class="step-ico">&#128273;</span><h3>5. Signature</h3><p>Bail de location ou acte de vente, nous vous accompagnons jusqu'au bout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-in">
+    <div class="sec-head"><div><div class="sec-lbl">Ce qu'ils disent</div><h2 class="sec-h">Nos clients t&eacute;moignent</h2></div></div>
+    <div class="temos-grid">
+      <div class="temo"><div class="temo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="temo-txt">Gr&acirc;ce &agrave; Loge Facile Niger, j'ai trouv&eacute; un appartement en moins de 48h apr&egrave;s mon affectation &agrave; Agadez.</p><div class="temo-auth"><div class="temo-av">M</div><div><div class="temo-name">Moussa Alhassane</div><div class="temo-role">Enseignant, Agadez</div></div></div></div>
+      <div class="temo"><div class="temo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="temo-txt">L'&eacute;quipe a pris en charge toute la recherche. J'ai sign&eacute; mon bail en toute s&eacute;r&eacute;nit&eacute;.</p><div class="temo-auth"><div class="temo-av">F</div><div><div class="temo-name">Fatima Ibrahim</div><div class="temo-role">Infirmi&egrave;re, Agadez</div></div></div></div>
+      <div class="temo"><div class="temo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="temo-txt">Tr&egrave;s r&eacute;actif et transparent. Ils m'ont &eacute;vit&eacute; de nombreuses mauvaises surprises.</p><div class="temo-auth"><div class="temo-av">A</div><div><div class="temo-name">Adamou Salissou</div><div class="temo-role">Cadre, Niger</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section proprio" id="proprio">
+  <div class="section-in"><div class="proprio-grid">
+    <div><div class="sec-lbl">Propri&eacute;taires &amp; Bailleurs</div><h2 class="sec-h">Vous avez un bien &agrave; vendre ou &agrave; louer ?</h2>
+      <p style="color:var(--text-mid);line-height:1.85;margin-top:1rem;font-weight:300">Terrain, maison, villa, appartement : soumettez votre bien. Nous le v&eacute;rifions, le publions et trouvons le bon acheteur ou locataire. Gratuit et sans engagement.</p></div>
+    <div class="pf"><h3>Soumettre mon bien</h3>
+      <form id="fProprio">
+        <div class="row"><div><label>Nom *</label><input type="text" name="nom" required/></div><div><label>T&eacute;l&eacute;phone *</label><input type="tel" name="telephone" placeholder="+227 ..." required/></div></div>
+        <div class="row"><div><label>Je souhaite *</label><select name="transaction" style="width:100%;padding:.75rem;border:1.5px solid var(--border);border-radius:10px;font-size:.85rem;margin-bottom:.8rem;font-family:'Inter',sans-serif"><option value="vente">Vendre</option><option value="location">Louer</option></select></div><div><label>Type de bien</label><select name="type_logement" style="width:100%;padding:.75rem;border:1.5px solid var(--border);border-radius:10px;font-size:.85rem;margin-bottom:.8rem;font-family:'Inter',sans-serif"><option value="">Choisir...</option><option>Terrain</option><option>Maison entiere</option><option>Villa</option><option>Appartement</option><option>Studio</option><option>Chambre individuelle</option><option>Boutique</option><option>Autre</option></select></div></div>
+        <div class="row"><div><label>Quartier</label><input type="text" name="quartier"/></div><div><label>Prix (FCFA)</label><input type="text" name="loyer"/></div></div>
+        <label>Description</label><textarea name="description" rows="3"></textarea>
+        <div style="margin:.2rem 0 .9rem">
+          <label style="font-size:.75rem;font-weight:600;color:var(--text-mid);display:block;margin-bottom:.3rem">Photos et vid&eacute;os (facultatif)</label>
+          <input type="file" name="fichiers" id="pFiles" accept="image/*,video/*" multiple style="width:100%;font-size:.82rem"/>
+          <div id="pFilesInfo" style="font-size:.72rem;color:var(--text-lt);margin-top:.3rem">Jusqu'&agrave; 10 fichiers : photos (JPG, PNG) ou vid&eacute;os (MP4, MOV)</div>
+        </div>
+        <button type="submit" id="btnProprio">Envoyer ma proposition &rarr;</button>
+      </form></div>
+  </div></div>
+</section>
+
+<div class="cta-banner" id="contact">
+  <h2>Besoin d'aide pour trouver votre logement ?</h2>
+  <p>Notre &eacute;quipe vous accompagne personnellement. Contactez-nous !</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/22797431619" target="_blank" class="cta-wa">&#128222; WhatsApp : +227 97 43 16 19</a>
+    <a href="mailto:logefacileniger@gmail.com" class="cta-mail">&#128231; logefacileniger@gmail.com</a>
+    <a href="https://maps.google.com/?q=16.951639,7.973465" target="_blank" class="cta-loc">&#128205; Notre bureau &mdash; Google Maps</a>
+  </div>
+</div>
+
+<footer><div class="ft-in">
+  <div class="ft-grid">
+    <div><div class="ft-logo"><img src="/static/logo.png" alt="Logo" onerror="this.style.display='none'"/><span class="ft-logo-t">Loge<span>Facile</span> Niger</span></div><p class="ft-desc">Votre bien immobilier, simplement. Service humain, rapide et s&eacute;curis&eacute; partout au Niger.</p></div>
+    <div class="ft-col"><h4>Navigation</h4><ul><li><a href="/">Accueil</a></li><li><a href="/annonces">Toutes les annonces</a></li><li><a href="/#services">Nos services</a></li><li><a href="/#proprio">Proposer un bien</a></li></ul></div>
+    <div class="ft-col"><h4>Contact</h4><ul><li><a href="https://wa.me/22797431619">&#128222; +227 97 43 16 19</a></li><li><a href="mailto:logefacileniger@gmail.com">&#128231; logefacileniger@gmail.com</a></li><li><a href="https://maps.google.com/?q=16.951639,7.973465" target="_blank">&#128205; Agadez, Niger</a></li><li><a href="/admin/login">&#128274; Administration</a></li></ul></div>
+  </div>
+  <div class="ft-bottom"><div class="ft-copy">&copy; 2025 Loge Facile Niger &mdash; Tous droits r&eacute;serv&eacute;s</div><div class="ft-credit">Con&ccedil;u par <a href="https://wa.me/22789312099" target="_blank">EZ'er-DeV</a> &mdash; D&eacute;veloppement Web &amp; Mobile</div></div>
+</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1800);});
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);});
+function toggleNav(){var m=document.getElementById('navLinks');m.style.cssText=(m.style.display==='flex')?'':'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:1rem 5%;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:4px;z-index:100';}
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';setTimeout(function(){t.className='toast';},3500);}
+function doSearch(){var v=document.getElementById('sbVille').value,t=document.getElementById('sbType').value,x=document.getElementById('sbTrans').value,u='/annonces?';if(x)u+='transaction='+encodeURIComponent(x)+'&';if(v)u+='ville='+encodeURIComponent(v)+'&';if(t)u+='type='+encodeURIComponent(t);window.location.href=u;}
+function getFavs(){try{return JSON.parse(localStorage.getItem('logefacile_favs')||'[]');}catch(e){return [];}}
+function toggleFav(id,btn,e){e.preventDefault();var f=getFavs(),i=f.indexOf(id);if(i>=0){f.splice(i,1);btn.classList.remove('on');showToast('Retir\u00e9 des favoris','info');}else{f.push(id);btn.classList.add('on');showToast('Ajout\u00e9 aux favoris','ok');}localStorage.setItem('logefacile_favs',JSON.stringify(f));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function num(v){var n=parseInt(String(v==null?'':v).replace(/[^0-9]/g,''),10);return isNaN(n)?0:n;}
+function makeCard(l){
+  var p=l.photos||[],fav=getFavs().indexOf(l.id)>=0;
+  var img=p.length?'<img src="'+p[0].url+'" alt="photo"/>':'&#127968;';
+  var vente=l.transaction==='vente',terrain=/terrain/i.test(l.type_logement||'');var chips=[(!terrain&&l.nb_pieces)?esc(l.nb_pieces)+' pi\u00e8ces':'',l.surface?esc(l.surface)+' m&sup2;':'',(!vente&&!terrain&&l.meuble)?'Meubl\u00e9':''].filter(Boolean).map(function(c){return '<span class="card-chip">'+c+'</span>';}).join('');
+  var n=num(l.loyer),prix=n?n.toLocaleString('fr')+' FCFA':'Prix sur demande';
+  return '<a href="/logement/'+l.id+'" class="card"><div class="card-img">'+img+'<div class="card-badge" style="background:'+(vente?'#F47C20':'#2A5298')+'">'+(vente?'\u00c0 vendre':'\u00c0 louer')+'</div><button class="card-fav '+(fav?'on':'')+'" onclick="toggleFav('+l.id+',this,event)">&#10084;</button></div><div class="card-body"><div class="card-type">'+esc(l.type_logement||'Logement')+'</div><div class="card-title">'+esc(l.titre)+'</div><div class="card-loc">&#128205; '+esc(l.quartier||'')+(l.ville?', '+esc(l.ville):'')+'</div>'+(chips?'<div class="card-chips">'+chips+'</div>':'')+'<div class="card-foot"><div class="card-price">'+prix+(vente||!n?'':' <small>/mois</small>')+'</div><span class="card-more">Voir &rarr;</span></div></div></a>';
+}
+fetch('/api/logements').then(function(r){return r.json();}).then(function(d){
+  var g=document.getElementById('previewGrid');
+  g.innerHTML=d.length?d.map(makeCard).join(''):'<div style="text-align:center;padding:3rem;color:var(--text-lt);grid-column:1/-1">Aucun logement disponible pour le moment.</div>';
+}).catch(function(){document.getElementById('previewGrid').innerHTML='<div style="text-align:center;padding:3rem;color:var(--text-lt);grid-column:1/-1">Impossible de charger les logements.</div>';});
+document.getElementById('fProprio').addEventListener('submit',function(e){
+  e.preventDefault();var b=document.getElementById('btnProprio');b.disabled=true;b.textContent='Envoi...';
+  fetch('/api/proposition',{method:'POST',body:new FormData(this)}).then(function(r){return r.json();}).then(function(j){
+    if(j.success){showToast('Proposition envoy\u00e9e !','ok');document.getElementById('fProprio').reset();}else showToast('Erreur, r\u00e9essayez.','info');
+  }).catch(function(){showToast('Erreur de connexion.','info');}).finally(function(){b.disabled=false;b.textContent='Envoyer ma proposition \u2192';});
+});
+</script>
+<script src="/static/i18n.js">document.getElementById('pFiles').addEventListener('change', function(){
+  var n = this.files.length;
+  if (n > 10) { showToast('Maximum 10 fichiers.', 'info'); this.value = ''; n = 0; }
+  document.getElementById('pFilesInfo').textContent = n ? (n + ' fichier(s) s\u00e9lectionn\u00e9(s)') : 'Jusqu\u2019\u00e0 10 fichiers : photos ou vid\u00e9os';
+});
+</script>
+</body>
+</html>
